@@ -1,4 +1,5 @@
 import type { Season, SeasonPeriod } from '../types/media';
+import { getSceneImage } from '../config/seasonScenes';
 
 interface SeasonWindowProps {
   period: SeasonPeriod;
@@ -376,10 +377,18 @@ export default function SeasonWindow({ period }: SeasonWindowProps) {
   const isWinter = season === 'winter';
   const isNight = scene.mood === 'night';
   const isRain = period === 'autumn_late';
+  const illustratedBackground = getSceneImage(period);
 
   return (
     <div className={'season-window season-window--' + season} data-period={period}>
       <div className="season-window-scenery">
+        {illustratedBackground ? (
+          <img
+            className="season-window-artwork"
+            src={illustratedBackground}
+            alt={scene.label}
+          />
+        ) : (
         <svg viewBox="0 0 760 470" role="img" aria-label={scene.label} preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="scene-sky" x1="0" y1="0" x2="0" y2="1">
@@ -414,6 +423,7 @@ export default function SeasonWindow({ period }: SeasonWindowProps) {
           ))}
           <rect width="760" height="470" fill="url(#scene-glass)" />
         </svg>
+        )}
       </div>
       <div className="season-window-frame" aria-hidden="true">
         <div className="season-window-cross-vertical" />
