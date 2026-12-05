@@ -193,7 +193,7 @@ export default function App() {
           onClick={handleOpenAddForm}
           disabled={isAddFormOpen}
         >
-          ✦ Добавить в коллекцию
+          Добавить в коллекцию
         </button>
       </header>
 
