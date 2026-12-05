@@ -74,13 +74,14 @@ export default function SeasonHero({
   // a representative scene or infer the current sub-season from the date.
   const scenePeriod = selectedPeriod ?? resolveScenePeriod(season, isCurrentSeason);
   const story = PERIOD_STORIES[scenePeriod];
+  const isCurrentPeriod = isCurrentSeason && scenePeriod === resolveScenePeriod(season, true);
 
   return (
     <section className="season-hero" data-season={season} data-period={scenePeriod}>
       <div className="season-hero-content">
         <div className="season-hero-top">
           <span className="season-hero-eyebrow">{getPeriodLabel(scenePeriod)}</span>
-          {isCurrentSeason && (
+          {isCurrentPeriod && (
             <span className="season-hero-current">Сейчас</span>
           )}
         </div>
