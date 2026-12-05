@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 
 import PosterPreview from './PosterPreview';
+import GameTechNotes from './GameTechNotes';
 import MediaPeriodPicker from './MediaPeriodPicker';
 
 import { getSeasonLabel } from '../utils/season';
@@ -54,6 +55,8 @@ export default function MediaList({
 }: MediaListProps) {
   const [editingId, setEditingId] =
     useState<number | null>(null);
+
+  const [notesMediaId, setNotesMediaId] = useState<number | null>(null);
 
   const [editTitle, setEditTitle] =
     useState('');
@@ -227,7 +230,12 @@ if (media.length === 0) {
   );
 }
 
+  const notesMedia = media.find((item) =>
+    item.id === notesMediaId && item.type === 'game',
+  );
+
   return (
+    <>
     <div className="media-grid">
       {media.map((item) => (
         <article
@@ -571,6 +579,15 @@ if (media.length === 0) {
                     </button>
                   )}
 
+                  {item.type === 'game' && (
+                    <button
+                      type="button"
+                      onClick={() => setNotesMediaId(item.id)}
+                    >
+                      Тех. заметки
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() =>
@@ -599,5 +616,13 @@ if (media.length === 0) {
         </article>
       ))}
     </div>
+    {notesMedia && (
+      <GameTechNotes
+        key={notesMedia.id}
+        media={notesMedia}
+        onClose={() => setNotesMediaId(null)}
+      />
+    )}
+    </>
   );
 }
