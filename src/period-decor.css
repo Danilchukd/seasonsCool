@@ -14,7 +14,6 @@
   --period-wallpaper: radial-gradient(circle at 35px 36px, rgba(237, 199, 144, .12) 1px, transparent 2px);
   --period-wallpaper-size: 105px 112px;
   --period-symbol: '✦';
-  --period-twist: -1deg;
 }
 .app-shell::before {
   content: '';
@@ -439,9 +438,8 @@
 }
 
 /* Period-specific decorative behavior, not just hue changes. */
-.app-shell[data-period='winter_early'] .holiday-lights,
-.app-shell[data-period='winter_post_new_year'] .holiday-lights {
-  visibility: hidden;
+.app-shell:not([data-period='winter_pre_new_year']):not([data-period='winter_holidays']) .holiday-lights {
+  display: none;
 }
 .app-shell[data-period='winter_pre_new_year'] .holiday-lights span {
   box-shadow: 0 0 12px 4px rgba(247,166,75,.65);
