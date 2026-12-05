@@ -99,7 +99,7 @@ export function resolveScenePeriod(
   const month = now.getMonth();
   const day = now.getDate();
   if (season === 'winter') {
-    if (month === 11) return day <= 10 ? 'winter_early' : 'winter_pre_new_year';
+    if (month === 11) return day <= 3 ? 'winter_early' : 'winter_pre_new_year';
     if (month === 0) return day <= 8 ? 'winter_holidays' : 'winter_post_new_year';
     return 'winter_post_new_year';
   }
