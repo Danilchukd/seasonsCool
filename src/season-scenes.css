@@ -1,0 +1,308 @@
+/* A living seasonal vignette: warm indoor wood, a deep landscape outside
+   the window, and a distinct visual story for every seasonal period. */
+
+.app-shell .season-hero {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(230px, .7fr) minmax(360px, 1.3fr);
+  gap: clamp(18px, 2.5vw, 42px);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 420px;
+  padding: clamp(26px, 3vw, 45px);
+  overflow: hidden;
+  border: 2px solid #bd8f57;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(201, 111, 57, .22), transparent 49%),
+    repeating-linear-gradient(90deg, transparent 0 42px, rgba(0,0,0,.045) 43px 44px),
+    linear-gradient(140deg, #553525, #2b1d17 58%, #1a1718);
+  box-shadow: 0 15px 32px rgba(0,0,0,.4), inset 0 0 0 4px rgba(38,23,16,.68), inset 0 0 0 5px rgba(231,175,96,.44);
+}
+.app-shell .app[data-season='winter'] .season-hero::before { content: none; }
+.app-shell .season-hero::after {
+  inset: 12px;
+  border-color: rgba(253,219,152,.35);
+  z-index: 0;
+}
+.app-shell .season-hero-content {
+  z-index: 2;
+  min-width: 0;
+  max-width: 460px;
+  margin: 0;
+  text-align: left;
+}
+.app-shell .season-hero-top {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 19px;
+}
+.app-shell .season-hero-title {
+  max-width: 460px;
+  font-size: clamp(41px, 4vw, 63px);
+  line-height: 1.12;
+}
+.app-shell .season-hero-description {
+  max-width: 400px;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.app-shell .season-hero-ornament {
+  margin-top: 21px;
+  font-size: 16px;
+  letter-spacing: 8px;
+}
+.app-shell .season-hero-meta { margin-top: 24px; }
+
+/* Outdoor landscape and the actual wooden window */
+.season-window {
+  --frame-outer: #966139;
+  --frame-inner: #4a2d1f;
+  --window-gold: #d3a168;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  max-width: 800px;
+  aspect-ratio: 1.57;
+  margin: 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 13px 15px rgba(0,0,0,.42));
+}
+.season-window-scenery {
+  position: absolute;
+  inset: 7px 8px 11px;
+  overflow: hidden;
+  border: 7px solid #2c201a;
+  border-radius: 95px 95px 6px 6px / 50px 50px 6px 6px;
+  background: #12223a;
+  box-shadow: inset 0 0 25px 12px rgba(0,0,0,.5), 0 0 16px rgba(246,180,110,.18);
+}
+.season-window-scenery svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.09) contrast(1.025);
+}
+.season-window-scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255,244,225,.14) 0%, transparent 28%, transparent 76%, rgba(255,244,213,.08) 94%),
+    radial-gradient(ellipse at 50% 54%, transparent 30%, rgba(8,11,15,.35) 100%);
+}
+.season-window-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 12px solid var(--frame-outer);
+  border-radius: 98px 98px 11px 11px / 55px 55px 11px 11px;
+  box-shadow:
+    inset 0 0 0 4px #d9aa6d,
+    inset 0 0 0 9px var(--frame-inner),
+    0 0 0 3px #241810,
+    0 0 0 5px rgba(224,167,100,.37);
+  pointer-events: none;
+}
+.season-window-frame::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  bottom: 7px;
+  left: 7px;
+  border: 2px solid rgba(255,222,175,.4);
+  border-radius: 76px 76px 2px 2px / 38px 38px 2px 2px;
+}
+.season-window-cross-vertical {
+  position: absolute;
+  top: 6px;
+  bottom: 1px;
+  left: calc(50% - 6px);
+  width: 12px;
+  border-left: 2px solid rgba(255,219,158,.42);
+  border-right: 3px solid #2c1e19;
+  background: linear-gradient(90deg, #b27b48, #d6a165 42%, #754526);
+  box-shadow: 3px 0 7px rgba(0,0,0,.4);
+}
+.season-window-cross-horizontal {
+  position: absolute;
+  top: 52%;
+  right: 0;
+  left: 0;
+  height: 12px;
+  border-top: 2px solid #e0b07b;
+  border-bottom: 3px solid #332019;
+  background: linear-gradient(#a87343, #cd9457 50%, #5e3823);
+  box-shadow: 0 3px 7px rgba(0,0,0,.34);
+}
+.season-window-curtain {
+  position: absolute;
+  top: 24px;
+  bottom: 30px;
+  width: 9%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,210,151,.14) 0 8px, transparent 12px 20px),
+    linear-gradient(90deg, #4a181d, #822b2e, #4f191e);
+  opacity: .84;
+  filter: drop-shadow(2px 4px 5px rgba(0,0,0,.36));
+}
+.season-window-curtain--left {
+  left: 13px;
+  border-radius: 38px 2px 80% 6px;
+}
+.season-window-curtain--right {
+  right: 13px;
+  border-radius: 2px 38px 6px 80%;
+  transform: scaleX(-1);
+}
+.season-window-frost {
+  position: absolute;
+  bottom: 13px;
+  width: 18%;
+  height: 15%;
+  opacity: .65;
+  background: radial-gradient(ellipse at bottom, rgba(239,249,255,.55), transparent 72%);
+}
+.season-window-frost--left { left: 6px; }
+.season-window-frost--right { right: 6px; }
+.season-window:not(.season-window--winter) .season-window-frost { display: none; }
+.season-window-sill {
+  position: absolute;
+  bottom: -14px;
+  left: -22px;
+  right: -22px;
+  height: 23px;
+  z-index: 4;
+  border: 1px solid #c99a65;
+  border-radius: 4px;
+  background: linear-gradient(#e4b17b 0%, #96613c 32%, #603d2b 82%, #39271e 100%);
+  box-shadow: 0 5px 13px rgba(0,0,0,.42);
+}
+.season-window-candle {
+  position: absolute;
+  right: 39px;
+  bottom: 16px;
+  width: 13px;
+  height: 30px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #fff5d8, #e1cda8);
+  color: #ffda7c;
+  text-align: center;
+  font-size: 23px;
+  line-height: 0;
+  text-shadow: 0 0 10px #f4aa48, 0 0 23px #eb8b38;
+  box-shadow: 0 0 15px rgba(255,175,62,.32);
+}
+.season-window-caption {
+  position: absolute;
+  z-index: 4;
+  bottom: -10px;
+  left: 13px;
+  color: #f0c389;
+  font-size: 23px;
+  text-shadow: 0 2px 6px #20140e;
+}
+.season-window--spring .season-window-curtain {
+  background: repeating-linear-gradient(90deg, rgba(255,239,178,.12) 0 8px, transparent 9px 18px), linear-gradient(90deg, #6d784d, #a5a477, #6c7550);
+}
+.season-window--summer .season-window-curtain {
+  background: repeating-linear-gradient(90deg, rgba(255,236,163,.16) 0 8px, transparent 9px 18px), linear-gradient(90deg, #a68148, #dfb36a, #a57d45);
+  opacity: .8;
+}
+.season-window--autumn .season-window-curtain {
+  background: repeating-linear-gradient(90deg, rgba(255,182,117,.12) 0 8px, transparent 9px 18px), linear-gradient(90deg, #5d2b1e, #a05631, #682e21);
+}
+.app-shell .season-hero[data-season='spring'] {
+  background: radial-gradient(ellipse at 70% 25%, rgba(202,177,106,.16), transparent 60%), linear-gradient(140deg,#334b31,#1c3127 67%,#212b1f);
+}
+.app-shell .season-hero[data-season='summer'] {
+  background: radial-gradient(ellipse at 70% 25%, rgba(220,179,93,.19), transparent 60%), linear-gradient(140deg,#5b4a2f,#2c3422 67%,#223022);
+}
+.app-shell .season-hero[data-season='autumn'] {
+  background: radial-gradient(ellipse at 70% 25%, rgba(232,144,61,.19), transparent 60%), linear-gradient(140deg,#5d3324,#34231e 67%,#291a1c);
+}
+
+/* Living landscape accents: subtle motion with reduced-motion fallback. */
+.scene-snowflake {
+  animation: scene-snow-drift 9s linear infinite alternate;
+  transform-origin: center;
+}
+.scene-star,
+.scene-tree-light,
+.scene-lamp {
+  animation: scene-soft-glow 4.5s ease-in-out infinite alternate;
+}
+.scene-firefly { animation: scene-soft-glow 2.8s ease-in-out infinite alternate; }
+.scene-leaf { animation: scene-leaf-sway 5s ease-in-out infinite alternate; }
+.scene-rain { animation: scene-rainfall 2.5s linear infinite; }
+.scene-skater { animation: scene-skater-sway 3s ease-in-out infinite alternate; }
+.scene-boat { animation: scene-boat-sway 5s ease-in-out infinite alternate; transform-origin: 410px 348px; }
+.scene-kite { animation: scene-kite-sway 5s ease-in-out infinite alternate; transform-origin: 200px 120px; }
+@keyframes scene-snow-drift {
+  0% { transform: translate(-2px, -3px); opacity: .45; }
+  100% { transform: translate(4px, 13px); opacity: .9; }
+}
+@keyframes scene-soft-glow {
+  0% { opacity: .55; filter: drop-shadow(0 0 1px #ffdc8a); }
+  100% { opacity: 1; filter: drop-shadow(0 0 5px #ffe0a2); }
+}
+@keyframes scene-leaf-sway { to { transform: translate(4px, 11px) rotate(9deg); } }
+@keyframes scene-rainfall { to { transform: translate(-6px, 20px); } }
+@keyframes scene-skater-sway { to { opacity: .89; } }
+@keyframes scene-boat-sway { to { transform: rotate(1.1deg); } }
+@keyframes scene-kite-sway { to { transform: rotate(4deg); } }
+
+/* Make the scene truly readable at desktop sizes and still usable on laptops. */
+@media (max-width: 1290px) {
+  .app-shell .season-hero {
+    grid-template-columns: minmax(230px, .85fr) minmax(345px, 1.15fr);
+    gap: 20px;
+    min-height: 390px;
+    padding: 28px;
+  }
+  .app-shell .season-hero-title { font-size: clamp(36px, 3.8vw, 56px); }
+}
+@media (max-width: 1100px) {
+  .app-shell .season-hero {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding: 30px;
+  }
+  .app-shell .season-hero-content {
+    max-width: none;
+    text-align: center;
+  }
+  .app-shell .season-hero-top { justify-content: center; }
+  .app-shell .season-hero-title,
+  .app-shell .season-hero-description { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .season-window { max-width: 710px; }
+}
+@media (max-width: 620px) {
+  .app-shell .season-hero { padding: 24px 18px 34px; gap: 20px; }
+  .app-shell .season-hero-title { font-size: clamp(34px, 8vw, 46px); }
+  .app-shell .season-hero-description { font-size: 14px; }
+  .season-window-curtain { top: 20px; bottom: 19px; }
+  .season-window-sill { left: -8px; right: -8px; }
+  .season-window-frame { border-width: 8px; }
+  .season-window-cross-vertical { width: 8px; left: calc(50% - 4px); }
+  .season-window-cross-horizontal { height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-snowflake,
+  .scene-star,
+  .scene-tree-light,
+  .scene-lamp,
+  .scene-firefly,
+  .scene-leaf,
+  .scene-rain,
+  .scene-skater,
+  .scene-boat,
+  .scene-kite { animation: none !important; }
+}
