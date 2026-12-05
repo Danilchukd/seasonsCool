@@ -208,6 +208,7 @@ export default function App() {
           isCurrentSeason={
             selectedSeason === currentSeason
           }
+          selectedPeriod={selectedPeriod}
         />
 
         <div className="season-picker-panel" id="periods">
