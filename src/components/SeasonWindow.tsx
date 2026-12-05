@@ -131,11 +131,16 @@ const RINK_CROWD = Array.from({ length: 24 }, (_, index) => ({
   coat: ['#bd4750', '#326689', '#b77b35', '#477b65', '#81659a'][index % 5],
 }));
 
-const TREE_LIGHTS = Array.from({ length: 27 }, (_, index) => ({
-  x: 560 + ((index * 37) % 88) - 44,
-  y: 196 + ((index * 41) % 114),
-  color: ['#ffe28a', '#f79870', '#9fdde1'][index % 3],
-}));
+const TREE_LIGHTS = Array.from({ length: 27 }, (_, index) => {
+  const y = 182 + (index * 41) % 125;
+  const halfWidth = Math.min(64, 13 + (y - 160) * .34);
+  const x = 561 + (((index * 61) % 100) / 50 - 1) * halfWidth;
+  return {
+    x,
+    y,
+    color: ['#ffe28a', '#f79870', '#9fdde1'][index % 3],
+  };
+});
 
 function VillageScene({
   period,
