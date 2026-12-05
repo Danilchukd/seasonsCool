@@ -12,6 +12,10 @@ import SeasonPlans from './components/SeasonPlans';
 import SeasonPeriodSelector from './components/SeasonPeriodSelector';
 import SeasonSelector from './components/SeasonSelector';
 import SeasonSuggestion from './components/SeasonSuggestion';
+import PeriodOrnament from './components/PeriodOrnament';
+
+import { PERIOD_DECOR } from './config/periodDecor';
+import { resolveScenePeriod } from './components/SeasonWindow';
 
 import {
   getCurrentSeason,
@@ -117,15 +121,37 @@ export default function App() {
     setIsAddFormOpen(true);
   };
 
+  const activePeriod = selectedPeriod ?? resolveScenePeriod(
+    selectedSeason,
+    selectedSeason === currentSeason,
+  );
+  const decoration = PERIOD_DECOR[activePeriod];
+
   return (
-    <div className="app-shell" data-season={selectedSeason}>
+    <div
+      className="app-shell"
+      data-season={selectedSeason}
+      data-period={activePeriod}
+    >
       <aside className="app-sidebar" aria-label="Навигация по приложению">
+        <div className="sidebar-top-ornament">
+          <PeriodOrnament period={activePeriod} />
+        </div>
         <a className="sidebar-brand" href="#home">
           <span className="sidebar-brand-symbol" aria-hidden="true">✦</span>
           <span>Seasons<span className="sidebar-brand-accent">Cool</span></span>
         </a>
         <p className="sidebar-tagline">Коллекция любимых времён года</p>
         <div className="sidebar-divider" aria-hidden="true">✧ ✦ ✧</div>
+        <div className="sidebar-period-label">
+          <span className="sidebar-period-symbol" aria-hidden="true">
+            {decoration.symbol}
+          </span>
+          <div>
+            <strong>{decoration.caption}</strong>
+            <small>{decoration.detail}</small>
+          </div>
+        </div>
         <nav className="sidebar-navigation" aria-label="Разделы">
           <a href="#home"><span aria-hidden="true">⌂</span> Главная</a>
           <a href="#periods"><span aria-hidden="true">❖</span> Периоды сезона</a>
@@ -134,12 +160,14 @@ export default function App() {
           <a href="#library"><span aria-hidden="true">▤</span> Вся медиатека</a>
         </nav>
         <div className="sidebar-bottom">
-          <span className="sidebar-bottom-icon" aria-hidden="true">❄</span>
+          <span className="sidebar-bottom-icon" aria-hidden="true">
+            {decoration.symbol}
+          </span>
           <span>{getSeasonLabel(selectedSeason)} — время для своих историй</span>
         </div>
       </aside>
 
-      <main className="app" data-season={selectedSeason}>
+      <main className="app" data-season={selectedSeason} data-period={activePeriod}>
         <div className="holiday-lights" aria-hidden="true">
           {Array.from({ length: 11 }, (_, index) => <span key={index} />)}
         </div>
@@ -153,6 +181,10 @@ export default function App() {
           <p className="app-subtitle">
             Сейчас за окном — {getSeasonLabel(currentSeason).toLowerCase()}. Внутри — то, что создаёт настроение.
           </p>
+          <div className="app-period-signature">
+            <span aria-hidden="true">{decoration.symbol}</span>
+            {decoration.caption}
+          </div>
         </div>
 
         <button
@@ -217,7 +249,9 @@ export default function App() {
               <span className="section-kicker">Выбери настроение</span>
               <h2>Время года и его настроение</h2>
             </div>
-            <span className="heading-ornament" aria-hidden="true">✧ ✦ ✧</span>
+            <span className="heading-ornament" aria-hidden="true">
+              <PeriodOrnament period={activePeriod} location="header" />
+            </span>
           </div>
         <SeasonSelector
           selectedSeason={selectedSeason}
