@@ -14,6 +14,11 @@ export default function SeasonHero({
   isCurrentSeason,
 }: SeasonHeroProps) {
   const config = SEASON_CONFIG[season];
+  const isDecember = season === 'winter' && isCurrentSeason && new Date().getMonth() === 11;
+  const title = isDecember ? 'Тихий декабрь' : config.title;
+  const description = isDecember
+    ? 'Время уютных историй, больших планов и маленьких зимних традиций.'
+    : config.subtitle;
 
   return (
     <div
@@ -23,9 +28,9 @@ export default function SeasonHero({
         backgroundImage: `
           linear-gradient(
             90deg,
-            rgba(10, 10, 10, 0.92) 0%,
-            rgba(10, 10, 10, 0.72) 45%,
-            rgba(10, 10, 10, 0.28) 100%
+            rgba(20, 12, 8, 0.65) 0%,
+            rgba(17, 12, 9, 0.34) 55%,
+            rgba(9, 11, 16, 0.48) 100%
           ),
           url(${config.background})
         `,
@@ -45,12 +50,14 @@ export default function SeasonHero({
         </div>
 
         <h2 className="season-hero-title">
-          {config.title}
+          {title}
         </h2>
 
         <p className="season-hero-description">
-          {config.subtitle}
+          {description}
         </p>
+
+        <div className="season-hero-ornament" aria-hidden="true">✧ ❄ ✧</div>
 
         <div className="season-hero-meta">
           {mediaCount === 0
