@@ -42,6 +42,7 @@ export default function GameTechNotes({ media, onClose }: GameTechNotesProps) {
   const [draft, setDraft] = useState<NoteDraft>({ ...EMPTY_DRAFT });
   const [error, setError] = useState<string | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const addButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -86,6 +87,12 @@ export default function GameTechNotes({ media, onClose }: GameTechNotesProps) {
       active = false;
     };
   }, [media.id]);
+
+  useEffect(() => {
+    if (!editorOpen) {
+      addButtonRef.current?.focus();
+    }
+  }, [editorOpen]);
 
   const updateDraft = (field: keyof NoteDraft, value: string) => {
     setDraft((current) => ({ ...current, [field]: value }));
@@ -183,6 +190,7 @@ export default function GameTechNotes({ media, onClose }: GameTechNotesProps) {
 
       setNotes((current) => current.filter((note) => note.id !== id));
       setConfirmDeleteId(null);
+      (addButtonRef.current ?? closeButtonRef.current)?.focus();
 
       if (editingId === id) {
         closeEditor();
@@ -229,7 +237,7 @@ export default function GameTechNotes({ media, onClose }: GameTechNotesProps) {
               {!loading && <span>{notes.length}</span>}
             </div>
             {!editorOpen && (
-              <button type="button" className="game-notes-primary" onClick={startCreate}>
+              <button ref={addButtonRef} type="button" className="game-notes-primary" onClick={startCreate}>
                 + Добавить заметку
               </button>
             )}
