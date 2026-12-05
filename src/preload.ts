@@ -2,6 +2,15 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { ElectronAPI } from './types/electronApi';
 
 const electronAPI: ElectronAPI = {
+  getGameTechNotes: (mediaId) =>
+    ipcRenderer.invoke('gameNotes:list', mediaId),
+  createGameTechNote: (note) =>
+    ipcRenderer.invoke('gameNotes:create', note),
+  updateGameTechNote: (note) =>
+    ipcRenderer.invoke('gameNotes:update', note),
+  deleteGameTechNote: (id) =>
+    ipcRenderer.invoke('gameNotes:delete', id),
+
   getSeasonPlans: (query) =>
     ipcRenderer.invoke('seasonPlans:get', query),
   createSeasonPlan: (plan) =>
