@@ -12,6 +12,10 @@ import SeasonPlans from './components/SeasonPlans';
 import SeasonPeriodSelector from './components/SeasonPeriodSelector';
 import SeasonSelector from './components/SeasonSelector';
 import SeasonSuggestion from './components/SeasonSuggestion';
+import PeriodOrnament from './components/PeriodOrnament';
+
+import { PERIOD_DECOR } from './config/periodDecor';
+import { resolveScenePeriod } from './components/SeasonWindow';
 
 import {
   getCurrentSeason,
@@ -117,20 +121,70 @@ export default function App() {
     setIsAddFormOpen(true);
   };
 
+  const activePeriod = selectedPeriod ?? resolveScenePeriod(
+    selectedSeason,
+    selectedSeason === currentSeason,
+  );
+  const decoration = PERIOD_DECOR[activePeriod];
+
   return (
-    <main
-      className="app"
+    <div
+      className="app-shell"
       data-season={selectedSeason}
+      data-period={activePeriod}
     >
-      <header className="app-header">
+      <aside className="app-sidebar" aria-label="Навигация по приложению">
+        <div className="sidebar-top-ornament">
+          <PeriodOrnament period={activePeriod} />
+        </div>
+        <a className="sidebar-brand" href="#home">
+          <span className="sidebar-brand-symbol" aria-hidden="true">✦</span>
+          <span>Seasons<span className="sidebar-brand-accent">Cool</span></span>
+        </a>
+        <p className="sidebar-tagline">Коллекция любимых времён года</p>
+        <div className="sidebar-divider" aria-hidden="true">✧ ✦ ✧</div>
+        <div className="sidebar-period-label">
+          <span className="sidebar-period-symbol" aria-hidden="true">
+            {decoration.symbol}
+          </span>
+          <div>
+            <strong>{decoration.caption}</strong>
+            <small>{decoration.detail}</small>
+          </div>
+        </div>
+        <nav className="sidebar-navigation" aria-label="Разделы">
+          <a href="#home"><span aria-hidden="true">⌂</span> Главная</a>
+          <a href="#periods"><span aria-hidden="true">❖</span> Периоды сезона</a>
+          <a href="#plans"><span aria-hidden="true">✓</span> Планы на сезон</a>
+          <a href="#selection"><span aria-hidden="true">✧</span> Подборка сезона</a>
+          <a href="#library"><span aria-hidden="true">▤</span> Вся медиатека</a>
+        </nav>
+        <div className="sidebar-bottom">
+          <span className="sidebar-bottom-icon" aria-hidden="true">
+            {decoration.symbol}
+          </span>
+          <span>{getSeasonLabel(selectedSeason)} — время для своих историй</span>
+        </div>
+      </aside>
+
+      <main className="app" data-season={selectedSeason} data-period={activePeriod}>
+        <div className="holiday-lights" aria-hidden="true">
+          {Array.from({ length: 11 }, (_, index) => <span key={index} />)}
+        </div>
+      <header className="app-header" id="home">
         <div>
+          <span className="app-eyebrow">Личная сезонная коллекция</span>
           <h1 className="app-title">
             SeasonsCool
           </h1>
 
           <p className="app-subtitle">
-            Сейчас: {getSeasonLabel(currentSeason)}
+            Сейчас за окном — {getSeasonLabel(currentSeason).toLowerCase()}. Внутри — то, что создаёт настроение.
           </p>
+          <div className="app-period-signature">
+            <span aria-hidden="true">{decoration.symbol}</span>
+            {decoration.caption}
+          </div>
         </div>
 
         <button
@@ -139,7 +193,7 @@ export default function App() {
           onClick={handleOpenAddForm}
           disabled={isAddFormOpen}
         >
-          + Добавить медиа
+          Добавить в коллекцию
         </button>
       </header>
 
@@ -174,20 +228,31 @@ export default function App() {
       )}
 
       {message && (
-        <div className="app-message">
+        <div className="app-message" role="status">
           {message}
         </div>
       )}
 
-      <section className="season-section">
+      <section className="season-section" aria-label="Выбранный сезон">
         <SeasonHero
           season={selectedSeason}
           mediaCount={selectedSeasonMedia.length}
           isCurrentSeason={
             selectedSeason === currentSeason
           }
+          selectedPeriod={selectedPeriod}
         />
 
+        <div className="season-picker-panel" id="periods">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">Выбери настроение</span>
+              <h2>Время года и его настроение</h2>
+            </div>
+            <span className="heading-ornament" aria-hidden="true">
+              <PeriodOrnament period={activePeriod} location="header" />
+            </span>
+          </div>
         <SeasonSelector
           selectedSeason={selectedSeason}
           onSelect={handleSelectSeason}
@@ -199,6 +264,13 @@ export default function App() {
           onSelect={setSelectedPeriod}
         />
 
+        </div>
+        <div className="dashboard-grid">
+          <div className="dashboard-recommendation">
+            <div className="dashboard-section-heading">
+              <span className="section-kicker">Идея для вечера</span>
+              <h2>Что посмотреть или во что поиграть?</h2>
+            </div>
         <SeasonSuggestion
           media={visibleSeasonMedia}
           season={selectedSeason}
@@ -207,13 +279,17 @@ export default function App() {
           }
         />
 
+          </div>
+          <div className="dashboard-plans" id="plans">
         <SeasonPlans
           key={selectedSeason}
           season={selectedSeason}
           media={selectedSeasonMedia}
         />
+          </div>
+        </div>
 
-        <div className="season-media-section">
+        <div className="season-media-section" id="selection">
           <div className="season-media-header">
             <div>
               <span className="season-media-label">
@@ -244,9 +320,10 @@ export default function App() {
         </div>
       </section>
 
-      <section className="library-section">
+      <section className="library-section" id="library">
         <div className="library-header">
           <div>
+            <span className="section-kicker">Все истории в одном месте</span>
             <h2>Вся библиотека</h2>
 
             <p>
@@ -263,6 +340,7 @@ export default function App() {
           onDelete={handleDeleteMedia}
         />
       </section>
-    </main>
+      </main>
+    </div>
   );
 }
