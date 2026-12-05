@@ -1209,3 +1209,354 @@ button {
   font-size: 11px;
   line-height: 1.3;
 }
+
+
+/* Game technical notes */
+
+.game-notes-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: rgba(5, 7, 11, 0.86);
+  backdrop-filter: blur(7px);
+}
+
+.game-notes-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  border: 1px solid var(--season-border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 95% 0%, var(--season-accent-soft), transparent 320px),
+    #17191c;
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.65);
+}
+
+.game-notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px 32px 22px;
+  border-bottom: 1px solid var(--season-border);
+}
+
+.game-notes-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--season-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.game-notes-header h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.game-notes-header p {
+  margin: 10px 0 0;
+  color: #b7b7ba;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.game-notes-dialog button {
+  padding: 8px 12px;
+  border: 1px solid #494b50;
+  border-radius: 8px;
+  background: #2a2c30;
+  color: #ededed;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.game-notes-dialog button:hover:not(:disabled) {
+  background: #393c42;
+}
+
+.game-notes-dialog button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.game-notes-dialog .game-notes-primary {
+  border-color: var(--season-border);
+  background: var(--season-accent-soft);
+  color: var(--season-accent);
+  font-weight: 700;
+}
+
+.game-notes-dialog .game-notes-primary:hover:not(:disabled) {
+  border-color: var(--season-accent);
+  background: #34373b;
+}
+
+.game-notes-dialog .game-notes-close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.game-notes-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 25px 32px 32px;
+}
+
+.game-notes-toolbar,
+.game-notes-toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-notes-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.game-notes-toolbar strong {
+  font-size: 17px;
+}
+
+.game-notes-toolbar span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #303238;
+  color: #ddd;
+  font-size: 12px;
+}
+
+.game-notes-error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #9a5757;
+  border-radius: 8px;
+  color: #ffb6b6;
+  font-size: 13px;
+}
+
+.game-notes-empty,
+.game-notes-placeholder {
+  padding: 28px;
+  border: 1px dashed #434750;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.015);
+  color: #b5b5b9;
+}
+
+.game-notes-empty strong {
+  color: #efefef;
+}
+
+.game-notes-empty p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.game-notes-editor,
+.game-notes-entry {
+  border: 1px solid #383b42;
+  border-radius: 12px;
+  background: rgba(17, 18, 22, 0.9);
+}
+
+.game-notes-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 20px;
+}
+
+.game-notes-editor-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.game-notes-editor-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.game-notes-editor-heading span {
+  color: #999;
+  font-size: 11px;
+}
+
+.game-notes-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d7d7dc;
+}
+
+.game-notes-editor input,
+.game-notes-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #464a51;
+  border-radius: 8px;
+  outline: none;
+  background: #101115;
+  color: #f0f0f0;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.game-notes-editor textarea {
+  resize: vertical;
+}
+
+.game-notes-editor input:focus,
+.game-notes-editor textarea:focus {
+  border-color: var(--season-accent);
+}
+
+.game-notes-editor .game-notes-code-input,
+.game-notes-config {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.game-notes-date-field {
+  max-width: 245px;
+  color-scheme: dark;
+}
+
+.game-notes-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.game-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.game-notes-entry {
+  padding: 20px 22px;
+}
+
+.game-notes-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.game-notes-entry-header h3 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.game-notes-verified {
+  color: #a7aab0;
+  font-size: 12px;
+}
+
+.game-notes-entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-notes-entry-actions span {
+  color: #e4b7b7;
+  font-size: 12px;
+}
+
+.game-notes-entry-section {
+  margin-top: 16px;
+}
+
+.game-notes-entry-section h4 {
+  margin: 0 0 7px;
+  color: var(--season-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.game-notes-entry-section p {
+  margin: 0;
+  color: #d2d3d5;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.game-notes-config {
+  margin: 0;
+  padding: 15px;
+  border: 1px solid #32363d;
+  border-radius: 8px;
+  background: #0c0f13;
+  color: #d7dfe7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .game-notes-overlay {
+    padding: 8px;
+  }
+
+  .game-notes-dialog {
+    max-height: calc(100vh - 16px);
+    border-radius: 12px;
+  }
+
+  .game-notes-header {
+    padding: 18px;
+  }
+
+  .game-notes-header h2 {
+    font-size: 23px;
+  }
+
+  .game-notes-body {
+    padding: 18px;
+  }
+
+  .game-notes-entry {
+    padding: 16px;
+  }
+}
