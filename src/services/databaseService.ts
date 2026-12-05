@@ -44,6 +44,22 @@ function initializeSchema(db: Database.Database) {
     CREATE INDEX IF NOT EXISTS idx_media_periods_period
       ON media_periods (period);
 
+    CREATE TABLE IF NOT EXISTS game_tech_notes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      media_id INTEGER NOT NULL,
+      title TEXT NOT NULL,
+      problem TEXT NOT NULL DEFAULT '',
+      solution TEXT NOT NULL,
+      configuration TEXT NOT NULL DEFAULT '',
+      verified_at TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (media_id) REFERENCES media(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_game_tech_notes_media
+      ON game_tech_notes (media_id);
+
     CREATE TABLE IF NOT EXISTS season_plans (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       season TEXT NOT NULL CHECK (season IN ('winter', 'spring', 'summer', 'autumn')),

@@ -9,8 +9,18 @@ import type {
   SeasonPlanQuery,
   UpdateSeasonPlanInput,
 } from './seasonPlan';
+import type {
+  CreateGameTechNoteInput,
+  GameTechNote,
+  UpdateGameTechNoteInput,
+} from './gameTechNote';
 
 export interface ElectronAPI {
+  getGameTechNotes: (mediaId: number) => Promise<GameTechNote[]>;
+  createGameTechNote: (note: CreateGameTechNoteInput) => Promise<number>;
+  updateGameTechNote: (note: UpdateGameTechNoteInput) => Promise<boolean>;
+  deleteGameTechNote: (id: number) => Promise<boolean>;
+
   getSeasonPlans: (query: SeasonPlanQuery) => Promise<SeasonPlan[]>;
   createSeasonPlan: (plan: CreateSeasonPlanInput) => Promise<number>;
   updateSeasonPlan: (plan: UpdateSeasonPlanInput) => Promise<boolean>;
