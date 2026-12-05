@@ -2,6 +2,7 @@ import { app, BrowserWindow } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { registerFileHandlers } from './ipc/fileHandlers';
+import { registerGameTechNoteHandlers } from './ipc/gameTechNoteHandlers';
 import { registerSeasonPlanHandlers } from './ipc/seasonPlanHandlers';
 
 import { registerMediaHandlers } from './ipc/mediaHandlers';
@@ -49,6 +50,7 @@ app.whenReady().then(() => {
   registerMediaHandlers();
   registerFileHandlers();
   registerSeasonPlanHandlers();
+  registerGameTechNoteHandlers();
 
   createWindow();
 });
