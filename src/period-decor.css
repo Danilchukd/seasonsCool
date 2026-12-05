@@ -1,0 +1,497 @@
+/* Decorative language shared by every seasonal scene.
+   All ornaments are CSS/SVG and don't block clicks or change app data. */
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  --period-ink: #f6dfbd;
+  --period-frame-color: #9c714a;
+  --period-button-face: linear-gradient(160deg, #f3d9aa, #bf935d);
+  --period-button-ink: #422817;
+  --period-paper: linear-gradient(130deg, #f8e9ca, #dbbb8d);
+  --period-panel-wash: linear-gradient(135deg, rgba(91, 56, 32, .8), rgba(33, 24, 20, .92));
+  --period-sidebar-pattern: radial-gradient(circle at 12% 13%, rgba(245, 196, 132, .12), transparent 40%);
+  --period-wallpaper: radial-gradient(circle at 35px 36px, rgba(237, 199, 144, .12) 1px, transparent 2px);
+  --period-wallpaper-size: 105px 112px;
+  --period-symbol: '✦';
+  --period-twist: -1deg;
+}
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 0 248px;
+  z-index: 0;
+  background-image: var(--period-wallpaper);
+  background-size: var(--period-wallpaper-size);
+  opacity: .56;
+  pointer-events: none;
+  transition: background-image .3s ease;
+}
+.app-shell .app { position: relative; z-index: 1; }
+
+/* Four material families: frozen glass, flower-pressed paper,
+   sunwashed linen and warm autumn wood. */
+.app-shell[data-season='winter'] {
+  --period-ink: #f8dbb5;
+  --period-frame-color: #b38755;
+  --period-sidebar-pattern:
+    radial-gradient(circle at 17% 12%, rgba(255,235,174,.22), transparent 33%),
+    repeating-linear-gradient(130deg, transparent 0 26px, rgba(255,235,197,.017) 27px 28px);
+  --period-panel-wash:
+    linear-gradient(140deg, rgba(80,48,36,.88), rgba(28,21,21,.96));
+}
+.app-shell[data-season='spring'] {
+  --period-ink: #f0e2b9;
+  --period-frame-color: #a4ad7a;
+  --period-button-face: linear-gradient(140deg, #f1e7b6, #a4be8c);
+  --period-button-ink: #33452a;
+  --period-paper: linear-gradient(135deg, #fff5d4, #dce5bc);
+  --period-panel-wash:
+    linear-gradient(145deg, rgba(68,86,52,.84), rgba(31,49,35,.95));
+  --period-sidebar-pattern:
+    radial-gradient(ellipse at 10% 12%, rgba(243,212,159,.18), transparent 52%),
+    repeating-linear-gradient(35deg, transparent 0 42px, rgba(230,241,185,.023) 43px 44px);
+  --period-symbol: '❀';
+}
+.app-shell[data-season='summer'] {
+  --period-ink: #f8e4ae;
+  --period-frame-color: #bb9c5e;
+  --period-button-face: linear-gradient(145deg, #ffe2a0, #ddb66e);
+  --period-button-ink: #4a381d;
+  --period-paper: linear-gradient(135deg, #fff1c8, #e6d09c);
+  --period-panel-wash: linear-gradient(140deg, rgba(92,75,43,.86), rgba(41,49,32,.95));
+  --period-sidebar-pattern:
+    radial-gradient(circle at 30% 2%, rgba(255,221,139,.28), transparent 36%),
+    repeating-linear-gradient(120deg, transparent 0 50px, rgba(247,223,150,.026) 51px 52px);
+  --period-symbol: '☼';
+}
+.app-shell[data-season='autumn'] {
+  --period-ink: #fad1a4;
+  --period-frame-color: #be885a;
+  --period-button-face: linear-gradient(145deg, #f0ca94, #b97848);
+  --period-button-ink: #512e1a;
+  --period-paper: linear-gradient(140deg, #f6dfb4, #dab082);
+  --period-panel-wash: linear-gradient(140deg, rgba(90,49,33,.88), rgba(43,29,25,.96));
+  --period-sidebar-pattern:
+    radial-gradient(circle at 24% 14%, rgba(241,147,80,.22), transparent 41%),
+    repeating-linear-gradient(50deg, transparent 0 35px, rgba(236,156,87,.025) 36px 37px);
+  --period-symbol: '❧';
+}
+
+/* Each sub-season owns a small, distinct surface/ornament variation. */
+.app-shell[data-period='winter_early'] {
+  --period-symbol: '❄';
+  --period-button-face: linear-gradient(155deg,#e6e9e9,#9db5c8);
+  --period-button-ink: #263d4f;
+  --period-frame-color: #91a8b7;
+  --period-paper: linear-gradient(145deg,#faf5e8,#d9e3e7);
+  --period-wallpaper: radial-gradient(circle at 25px 32px,rgba(230,242,252,.21) 1px, transparent 2px), linear-gradient(130deg,transparent 71%,rgba(228,243,250,.025));
+  --period-wallpaper-size: 115px 130px, auto;
+}
+.app-shell[data-period='winter_pre_new_year'] {
+  --period-symbol: '✦';
+  --period-button-face: linear-gradient(155deg,#ffdfa4,#cf915e);
+  --period-button-ink: #4a251b;
+  --period-frame-color: #bd8851;
+  --period-wallpaper:
+    radial-gradient(circle at 23px 24px,rgba(255,219,129,.2) 1px,transparent 4px),
+    radial-gradient(circle at 81px 89px,rgba(227,108,75,.09) 2px,transparent 6px);
+  --period-wallpaper-size: 122px 130px;
+}
+.app-shell[data-period='winter_holidays'] {
+  --period-symbol: '★';
+  --period-button-face: linear-gradient(155deg,#ffe5a7,#dfad56 68%,#be733f);
+  --period-button-ink: #512419;
+  --period-frame-color: #d3a05b;
+  --period-paper: linear-gradient(145deg,#fff1ce,#e6bf87);
+  --period-wallpaper:
+    radial-gradient(circle at 40px 30px,rgba(255,217,112,.25) 1px,transparent 5px),
+    radial-gradient(circle at 100px 90px,rgba(255,151,108,.12) 3px,transparent 7px);
+  --period-wallpaper-size: 150px 135px;
+}
+.app-shell[data-period='winter_post_new_year'] {
+  --period-symbol: '❅';
+  --period-button-face: linear-gradient(150deg,#f1e7d4,#b7c8ce);
+  --period-button-ink: #34434c;
+  --period-frame-color: #8ea8aa;
+  --period-paper: linear-gradient(140deg,#f6f2e7,#d6e0e0);
+  --period-wallpaper: repeating-linear-gradient(140deg,transparent 0 94px,rgba(213,231,236,.06) 96px 97px),radial-gradient(circle at 44px 49px,rgba(234,244,249,.11) 2px,transparent 4px);
+  --period-wallpaper-size: auto, 148px 128px;
+}
+.app-shell[data-period='spring_early'] {
+  --period-symbol: '❀';
+  --period-frame-color: #9ca88f;
+  --period-wallpaper: radial-gradient(ellipse at 35px 38px,rgba(206,221,184,.16) 2px,transparent 6px);
+  --period-wallpaper-size: 121px 108px;
+}
+.app-shell[data-period='spring_bloom'] {
+  --period-symbol: '✿';
+  --period-frame-color: #c1a8a2;
+  --period-button-face: linear-gradient(150deg,#ffe8d7,#d7b6a4);
+  --period-wallpaper: radial-gradient(circle at 34px 40px,rgba(249,183,198,.17) 4px,transparent 6px),radial-gradient(circle at 60px 67px,rgba(251,218,191,.12) 3px,transparent 5px);
+  --period-wallpaper-size: 138px 126px;
+}
+.app-shell[data-period='spring_late'] {
+  --period-symbol: '✾';
+  --period-frame-color: #a7b677;
+  --period-wallpaper: radial-gradient(ellipse at 48px 27px,rgba(163,202,132,.12) 8px,transparent 11px);
+  --period-wallpaper-size: 141px 124px;
+}
+.app-shell[data-period='summer_early'] {
+  --period-symbol: '☼';
+  --period-frame-color: #b9b66f;
+  --period-wallpaper: repeating-radial-gradient(circle at 10px 19px,transparent 0 38px,rgba(240,209,127,.047) 40px 41px);
+  --period-wallpaper-size: 210px 180px;
+}
+.app-shell[data-period='summer_peak'] {
+  --period-symbol: '☀';
+  --period-button-face: linear-gradient(155deg,#ffebad,#f0bd62);
+  --period-frame-color: #d0af5c;
+  --period-wallpaper: repeating-radial-gradient(circle at 65px 62px,transparent 0 44px,rgba(255,223,138,.067) 45px 47px);
+  --period-wallpaper-size: 235px 215px;
+}
+.app-shell[data-period='summer_late'] {
+  --period-symbol: '✺';
+  --period-frame-color: #c7a070;
+  --period-paper: linear-gradient(145deg,#ffebc1,#e1c49b);
+  --period-wallpaper: radial-gradient(circle at 29px 64px,rgba(246,192,109,.18) 1px,transparent 5px);
+  --period-wallpaper-size: 135px 116px;
+}
+.app-shell[data-period='autumn_early'] {
+  --period-symbol: '❧';
+  --period-frame-color: #b9a16c;
+  --period-wallpaper: radial-gradient(ellipse at 25px 35px,rgba(202,160,91,.15) 6px,transparent 9px);
+  --period-wallpaper-size: 130px 125px;
+}
+.app-shell[data-period='autumn_golden'] {
+  --period-symbol: '✦';
+  --period-frame-color: #cc8b4f;
+  --period-button-face: linear-gradient(145deg,#f6c786,#c78246);
+  --period-wallpaper: radial-gradient(ellipse at 53px 41px,rgba(228,132,65,.2) 7px,transparent 11px),radial-gradient(circle at 27px 79px,rgba(236,188,88,.13) 4px,transparent 7px);
+  --period-wallpaper-size: 155px 132px;
+}
+.app-shell[data-period='autumn_late'] {
+  --period-symbol: '☂';
+  --period-frame-color: #8f8790;
+  --period-button-face: linear-gradient(155deg,#e5c4a0,#a79ba1);
+  --period-wallpaper: repeating-linear-gradient(110deg,transparent 0 55px,rgba(165,180,185,.08) 57px 58px,transparent 60px 115px);
+  --period-wallpaper-size: 140px 160px;
+}
+
+/* Sidebar artwork is part of the panel, not a separate image card. */
+.app-shell .app-sidebar {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--period-frame-color) transparent;
+  border-right-color: var(--period-frame-color);
+  background-image: var(--period-sidebar-pattern), linear-gradient(160deg,#563123,#251716 70%);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.app-shell[data-season='spring'] .app-sidebar { background-image:var(--period-sidebar-pattern),linear-gradient(160deg,#466049,#213629 75%); }
+.app-shell[data-season='summer'] .app-sidebar { background-image:var(--period-sidebar-pattern),linear-gradient(160deg,#705533,#322b20 75%); }
+.app-shell[data-season='autumn'] .app-sidebar { background-image:var(--period-sidebar-pattern),linear-gradient(160deg,#70412e,#2c1e19 75%); }
+.app-shell .sidebar-top-ornament {
+  height: 75px;
+  margin: -27px -16px 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.period-ornament { display:block; pointer-events:none; }
+.period-ornament--sidebar {
+  width: 100%;
+  height: 105px;
+  opacity: .96;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.25));
+}
+.period-ornament--header {
+  width: clamp(95px, 12vw, 155px);
+  height: 64px;
+  opacity: .88;
+}
+.app-shell .sidebar-period-label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 9px 13px;
+  margin: 0 0 14px;
+  border: 1px solid rgba(239,201,146,.24);
+  border-radius: 10px;
+  background: linear-gradient(125deg,rgba(233,188,125,.12),rgba(17,11,9,.12));
+  box-shadow: inset 0 0 10px rgba(255,231,171,.04);
+}
+.sidebar-period-symbol {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--period-frame-color);
+  border-radius: 50%;
+  color: #f6dfb9;
+  background: rgba(25,18,15,.34);
+  font-size: 20px;
+}
+.sidebar-period-label strong {
+  display: block;
+  margin: 1px 0 4px;
+  color: #f6ddb3;
+  font: 14px/1.2 Georgia,'Times New Roman',serif;
+}
+.sidebar-period-label small {
+  display: block;
+  color: #dac2a0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.app-shell .sidebar-divider { margin: 13px 5px 15px; color: var(--period-frame-color); }
+.app-shell .sidebar-navigation a {
+  position: relative;
+  border-bottom: 1px solid rgba(242,211,167,.055);
+}
+.app-shell .sidebar-navigation a:hover {
+  border-color: var(--period-frame-color);
+  background: rgba(243,207,146,.12);
+}
+.app-shell .sidebar-navigation a:hover::after,
+.app-shell .sidebar-navigation a:focus-visible::after {
+  content: var(--period-symbol);
+  color: #e8c68a;
+  margin-left: auto;
+  font-size: 15px;
+}
+.app-shell .sidebar-bottom-icon { color: #f3d9a1; }
+
+/* Decor extends naturally into the page masthead and chapter dividers. */
+.app-shell .app-header {
+  position: relative;
+  border-bottom-color: var(--period-frame-color);
+}
+.app-shell .app-title { color: var(--period-ink); }
+.app-period-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 5px 13px;
+  border: 1px solid var(--period-frame-color);
+  border-radius: 4px;
+  background: linear-gradient(100deg,rgba(255,232,174,.13),transparent);
+  color: var(--period-ink);
+  font: italic 13px/1.4 Georgia,'Times New Roman',serif;
+}
+.app-period-signature span { font-size: 19px; line-height: 1; }
+.app-shell .section-heading .heading-ornament {
+  display: block;
+  flex: 0 0 auto;
+  width: 155px;
+  height: 60px;
+}
+.app-shell .section-heading .heading-ornament .period-ornament {
+  max-width: 100%;
+}
+.app-shell .season-picker-panel,
+.app-shell .season-media-section,
+.app-shell .library-section {
+  position: relative;
+  border-color: var(--period-frame-color);
+  background-image: var(--period-panel-wash);
+  box-shadow: inset 0 0 0 3px rgba(248,218,156,.035),0 12px 24px rgba(0,0,0,.12);
+}
+.app-shell .season-picker-panel::before,
+.app-shell .season-media-section::before,
+.app-shell .library-section::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  border: 1px solid var(--period-frame-color);
+  border-radius: 7px;
+  opacity: .23;
+  pointer-events: none;
+}
+.app-shell .season-media-section::after,
+.app-shell .library-section::after {
+  content: var(--period-symbol);
+  position: absolute;
+  top: 19px;
+  right: 26px;
+  color: var(--period-ink);
+  font-size: 25px;
+  line-height: 1;
+  opacity: .44;
+  pointer-events: none;
+}
+.app-shell .season-media-header,
+.app-shell .library-header {
+  padding-right: 35px;
+  border-bottom-color: var(--period-frame-color);
+}
+.app-shell .season-media-header h2,
+.app-shell .library-header h2,
+.app-shell .dashboard-section-heading h2 {
+  color: var(--period-ink);
+}
+.app-shell .season-media-label,
+.app-shell .section-kicker { color: var(--period-ink); }
+
+/* Embossed buttons and period-appropriate material */
+.app-shell .add-media-button,
+.app-shell .season-selector-button.active,
+.app-shell .season-period-options button.active {
+  border-color: var(--period-frame-color);
+  background: var(--period-button-face);
+  color: var(--period-button-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 rgba(35,21,16,.43),0 7px 18px rgba(0,0,0,.2);
+}
+.app-shell .add-media-button:hover:not(:disabled),
+.app-shell .season-selector-button.active:hover,
+.app-shell .season-period-options button.active:hover {
+  background: var(--period-button-face);
+  filter: brightness(1.09);
+}
+.app-shell .add-media-button::before { content: var(--period-symbol); margin-right: 7px; font-size: 17px; }
+.app-shell .season-selector-button,
+.app-shell .season-period-options button {
+  border-color: var(--period-frame-color);
+  border-radius: 7px;
+}
+.app-shell .season-selector-button:not(.active),
+.app-shell .season-period-options button:not(.active) {
+  background: rgba(17,14,13,.44);
+  color: #ead9bf;
+}
+.app-shell .season-selector-button:not(.active):hover,
+.app-shell .season-period-options button:not(.active):hover {
+  background: rgba(235,199,142,.15);
+}
+.app-shell .season-suggestion {
+  position: relative;
+  border-color: var(--period-frame-color);
+}
+.app-shell .season-suggestion::after {
+  content: var(--period-symbol);
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--period-ink);
+  font-size: 18px;
+  opacity: .33;
+  pointer-events: none;
+}
+.app-shell .season-suggestion-actions button,
+.app-shell .media-card-actions button,
+.app-shell .media-edit-form button {
+  border-color: var(--period-frame-color);
+}
+.app-shell .media-card {
+  position: relative;
+  border-color: var(--period-frame-color);
+  box-shadow: 0 10px 22px rgba(0,0,0,.29), inset 0 0 0 2px rgba(220,172,111,.08);
+}
+.app-shell .media-card::before {
+  content: var(--period-symbol);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 9px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--period-frame-color);
+  border-radius: 50%;
+  background: rgba(31,23,20,.85);
+  color: var(--period-ink);
+  font-size: 17px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+.app-shell .season-plans {
+  border-color: var(--period-frame-color);
+  background: var(--period-paper);
+}
+.app-shell .dashboard-plans .season-plans {
+  border-color: var(--period-frame-color);
+  background: repeating-linear-gradient(0deg,transparent 0 30px,rgba(113,81,48,.09) 31px 32px), var(--period-paper);
+}
+.app-shell .season-plans::after {
+  content: var(--period-symbol);
+  position: absolute;
+  bottom: 8px;
+  right: 14px;
+  color: #88643e;
+  font-size: 37px;
+  opacity: .24;
+  pointer-events: none;
+}
+.app-shell .season-plans-add button[type='submit'] {
+  border-color: var(--period-frame-color);
+  background: var(--period-button-face);
+  color: var(--period-button-ink);
+  font-weight: 700;
+}
+.app-shell .season-plans-add button[type='submit']:hover:not(:disabled) {
+  background: var(--period-button-face);
+  filter: brightness(1.08);
+}
+
+/* Period-specific decorative behavior, not just hue changes. */
+.app-shell[data-period='winter_early'] .holiday-lights,
+.app-shell[data-period='winter_post_new_year'] .holiday-lights {
+  visibility: hidden;
+}
+.app-shell[data-period='winter_pre_new_year'] .holiday-lights span {
+  box-shadow: 0 0 12px 4px rgba(247,166,75,.65);
+}
+.app-shell[data-period='winter_holidays'] .holiday-lights span {
+  box-shadow: 0 0 16px 6px rgba(255,205,97,.75);
+  animation-duration: 2.8s;
+}
+.app-shell[data-period='winter_early'] .app-sidebar {
+  box-shadow: inset -8px 0 28px rgba(191,216,231,.12),7px 0 24px rgba(0,0,0,.2);
+}
+.app-shell[data-period='winter_post_new_year'] .app-sidebar {
+  box-shadow: inset -8px 0 24px rgba(204,224,233,.1),7px 0 20px rgba(0,0,0,.2);
+}
+.app-shell[data-period='spring_bloom'] .app-sidebar {
+  box-shadow: inset -9px 0 24px rgba(239,180,203,.13),7px 0 20px rgba(0,0,0,.2);
+}
+.app-shell[data-period='summer_peak'] .app-sidebar {
+  box-shadow: inset -9px 0 25px rgba(255,220,128,.14),7px 0 20px rgba(0,0,0,.2);
+}
+.app-shell[data-period='autumn_late'] .app-sidebar {
+  box-shadow: inset -9px 0 20px rgba(161,170,192,.1),7px 0 24px rgba(0,0,0,.2);
+}
+.period-ornament-glimmer {
+  animation: period-ornament-glimmer 4s ease-in-out infinite alternate;
+}
+@keyframes period-ornament-glimmer {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@media (max-width: 880px) {
+  .app-shell::before { inset: 0; }
+  .app-shell .sidebar-top-ornament {
+    float: right;
+    width: 130px;
+    height: 48px;
+    margin: -10px -8px 0 0;
+  }
+  .period-ornament--sidebar { height: 58px; }
+  .app-shell .sidebar-period-label { display: none; }
+  .app-shell .sidebar-navigation { clear: both; }
+}
+@media (max-width: 620px) {
+  .app-shell .section-heading .heading-ornament { display: none; }
+  .app-shell .season-media-section::after,
+  .app-shell .library-section::after { right: 18px; top: 14px; }
+  .app-shell .season-plans::after { bottom: 6px; font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .period-ornament-glimmer { animation: none; }
+  .app-shell::before,
+  .app-shell .app-sidebar { transition: none; }
+}
